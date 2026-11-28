@@ -115,6 +115,10 @@ export function themedScreenBackground(value) {
   return isDarkMode() && value !== COLORS.bg ? darkColor(value, 'backgroundColor') : value;
 }
 
+export function themedSurfaceColor(value) {
+  return isDarkMode() ? darkColor(value, 'backgroundColor') : value;
+}
+
 export const GRADIENTS = {
   primary:  ['#FF7A45', '#FF5A1F'],
   darkFade: ['transparent', 'rgba(0,0,0,0.75)'],

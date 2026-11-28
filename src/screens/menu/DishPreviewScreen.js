@@ -34,7 +34,10 @@ export default function DishPreviewScreen({ route, navigation }) {
   return (
     <View style={styles.screen}>
       <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
-      <SmartImage uri={item.image} fallbackSource={dishFallbackImage(item)} style={StyleSheet.absoluteFill} iconSize={72} />
+      <SmartImage uri={item.image} fallbackSource={dishFallbackImage(item)} style={styles.ambientImage} iconSize={72} />
+      <View style={[styles.imageFrame, { top: insets.top + 62, bottom: insets.bottom + 160 }]}>
+        <SmartImage uri={item.image} fallbackSource={dishFallbackImage(item)} style={styles.fullImage} resizeMode="contain" iconSize={72} />
+      </View>
       <LinearGradient colors={['rgba(0,0,0,0.34)', 'transparent']} style={styles.topShade} pointerEvents="none" />
       <LinearGradient colors={['transparent', 'rgba(15,8,5,0.22)', 'rgba(15,8,5,0.94)']}
         locations={[0, 0.35, 1]} style={styles.bottomShade} pointerEvents="none" />
@@ -75,6 +78,9 @@ export default function DishPreviewScreen({ route, navigation }) {
 
 const styles = createThemedStyles({
   screen: { flex: 1, backgroundColor: '#130A06' },
+  ambientImage: { ...StyleSheet.absoluteFillObject, opacity: 0.36 },
+  imageFrame: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
+  fullImage: { flex: 1, backgroundColor: 'transparent' },
   topShade: { position: 'absolute', top: 0, left: 0, right: 0, height: 180 },
   bottomShade: { position: 'absolute', bottom: 0, left: 0, right: 0, height: '52%' },
   back: { position: 'absolute', left: 18, width: 43, height: 43, borderRadius: 22,

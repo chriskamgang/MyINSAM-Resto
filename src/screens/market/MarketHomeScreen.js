@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from '@react-navigation/native';
 import { marketService } from '../../services/marketService';
-import { createThemedStyles, COLORS, FONTS, TYPE, RADIUS, SHADOWS, SCREEN_PADDING, formatPrice, } from '../../theme';
+import { createThemedStyles, themedSurfaceColor, isDarkMode, COLORS, FONTS, TYPE, RADIUS, SHADOWS, SCREEN_PADDING, formatPrice } from '../../theme';
 import { useTabBarSpace } from '../../hooks/useTabBarSpace';
 import {
   Screen, Card, Badge, Button, SectionHeader, EmptyState, LoadingView, MetaItem, Divider,
@@ -61,7 +61,7 @@ function MarketOrderCard({ order, onPress }) {
           <Text style={TYPE.title} numberOfLines={1}>Marché #{order.order_number || order.id}</Text>
           <Text style={TYPE.caption}>{date}</Text>
         </View>
-        <Badge label={status.label} icon={status.iconName} color={status.color} bg={status.bg} />
+        <Badge label={status.label} icon={status.iconName} color={status.color} bg={themedSurfaceColor(status.bg)} />
       </View>
 
       <Divider style={{ marginVertical: 12 }} />
@@ -97,14 +97,14 @@ function MarketHero({ onCreate }) {
   return (
     <Card style={styles.hero} padded={false}>
       <LinearGradient
-        colors={['#EAF7EE', '#FFF4EC']}
+        colors={isDarkMode() ? ['#18352A', '#30251F'] : ['#EAF7EE', '#FFF4EC']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.heroInner}
       >
         <View style={styles.heroTop}>
           <View style={{ flex: 1 }}>
-            <Badge label="Produits frais" icon="leaf" color={FRESH.color} bg={COLORS.white} />
+            <Badge label="Produits frais" icon="leaf" color={FRESH.color} bg={COLORS.surface} />
             <Text style={styles.heroTitle}>Vos courses au marché, livrées chez vous</Text>
             <Text style={styles.heroSub}>
               Créez votre liste, un coursier va au marché, vous valide les articles en photo et vous livre.
@@ -225,7 +225,7 @@ const styles = createThemedStyles({
   },
   steps: {
     flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between',
-    backgroundColor: 'rgba(255,255,255,0.75)', borderRadius: RADIUS.lg,
+    backgroundColor: COLORS.surface, borderRadius: RADIUS.lg,
     paddingVertical: 12, paddingHorizontal: 10, marginVertical: 16,
   },
   step: { flex: 1, alignItems: 'center' },

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { marketService } from '../../services/marketService';
-import { createThemedStyles, COLORS, FONTS, TYPE, RADIUS, SHADOWS, SCREEN_PADDING, formatPrice } from '../../theme';
+import { createThemedStyles, themedSurfaceColor, COLORS, FONTS, TYPE, RADIUS, SHADOWS, SCREEN_PADDING, formatPrice } from '../../theme';
 import {
   Screen, ScreenHeader, Card, Input, Button, Badge, SectionHeader, Divider, SmartImage,
   LoadingView, IconButton,
@@ -233,7 +233,7 @@ export default function MarketOrderDetailScreen({ route, navigation }) {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={COLORS.primary} />}
         >
           {/* Status hero */}
-          <Card style={[styles.statusCard, { backgroundColor: statusConf.bg }]}>
+          <Card style={[styles.statusCard, { backgroundColor: themedSurfaceColor(statusConf.bg) }]}>
             <View style={[styles.statusIcon, { backgroundColor: statusConf.color }]}>
               <Ionicons name={currentStep.iconName} size={24} color={COLORS.white} />
             </View>

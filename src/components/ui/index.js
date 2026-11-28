@@ -258,8 +258,8 @@ export function SmartImage({ uri, source, fallbackSource, style, fallbackIcon = 
       {fallbackSource && (!hasImage || !loaded) ? (
         <Image source={fallbackSource} style={fillImage} resizeMode={resizeMode} />
       ) : !hasImage ? (
-        <LinearGradient colors={['#FFF4EC', '#FFE6D6']} style={[StyleSheet.absoluteFill, styles.fallback]}>
-          <Ionicons name={fallbackIcon} size={iconSize} color="#F3B79A" />
+        <LinearGradient colors={isDarkMode() ? [COLORS.surfaceAlt, COLORS.surface] : ['#FFF4EC', '#FFE6D6']} style={[StyleSheet.absoluteFill, styles.fallback]}>
+          <Ionicons name={fallbackIcon} size={iconSize} color={isDarkMode() ? COLORS.primary : '#F3B79A'} />
         </LinearGradient>
       ) : null}
       {hasImage ? (
