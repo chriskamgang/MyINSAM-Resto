@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Easing, Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -21,7 +21,7 @@ export default function DishPreviewScreen({ route, navigation }) {
   useEffect(() => {
     if (!available) return undefined;
     const animation = Animated.loop(Animated.timing(glow, {
-      toValue: 1, duration: 2800, easing: Easing.linear, useNativeDriver: true,
+      toValue: 1, duration: 4200, easing: Easing.linear, useNativeDriver: Platform.OS !== 'web',
     }));
     animation.start();
     return () => animation.stop();
@@ -39,8 +39,11 @@ export default function DishPreviewScreen({ route, navigation }) {
         <SmartImage uri={item.image} fallbackSource={dishFallbackImage(item)} style={styles.fullImage} resizeMode="contain" iconSize={72} />
       </View>
       <LinearGradient colors={['rgba(0,0,0,0.34)', 'transparent']} style={styles.topShade} pointerEvents="none" />
-      <LinearGradient colors={['transparent', 'rgba(15,8,5,0.22)', 'rgba(15,8,5,0.94)']}
-        locations={[0, 0.35, 1]} style={styles.bottomShade} pointerEvents="none" />
+      <LinearGradient
+        colors={['rgba(15,8,5,0)', 'rgba(15,8,5,0.04)', 'rgba(15,8,5,0.72)', 'rgba(15,8,5,0.9)', 'rgba(15,8,5,0.97)']}
+        locations={[0, 0.3, 0.54, 0.78, 1]}
+        start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }}
+        style={styles.bottomShade} pointerEvents="none" />
 
       <TouchableOpacity style={[styles.back, { top: insets.top + 12 }]} onPress={() => navigation.goBack()}
         accessibilityLabel="Revenir en arrière" activeOpacity={0.8}>
@@ -62,6 +65,16 @@ export default function DishPreviewScreen({ route, navigation }) {
             <LinearGradient colors={available ? ['#FF982D', '#FF5C1F'] : ['#8A8380', '#716B69']}
               start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.orderGradient}>
               {available && <View style={StyleSheet.absoluteFill} pointerEvents="none">
+                <Animated.View style={[styles.shine, {
+                  opacity: shimmer([0, 0.6, 0.7, 0, 0]),
+                  transform: [{ translateX: shimmer([0, 52, 125, 220, 220]) }, { rotate: '18deg' }],
+                }]}>
+                  <LinearGradient
+                    colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.58)', 'rgba(255,255,255,0)']}
+                    start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+                    style={StyleSheet.absoluteFill}
+                  />
+                </Animated.View>
                 <Animated.View style={[styles.sparkle, { left: 13, top: 10, opacity: shimmer([0.18, 0.9, 0.25, 0.5, 0.18]) }]} />
                 <Animated.View style={[styles.sparkle, { right: 14, top: 7, width: 3, height: 3, opacity: shimmer([0.35, 0.2, 0.9, 0.2, 0.35]) }]} />
                 <Animated.View style={[styles.sparkle, { right: 36, bottom: 8, width: 2, height: 2, opacity: shimmer([0.2, 0.5, 0.2, 0.95, 0.2]) }]} />
@@ -82,7 +95,7 @@ const styles = createThemedStyles({
   imageFrame: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
   fullImage: { flex: 1, backgroundColor: 'transparent' },
   topShade: { position: 'absolute', top: 0, left: 0, right: 0, height: 180 },
-  bottomShade: { position: 'absolute', bottom: 0, left: 0, right: 0, height: '52%' },
+  bottomShade: { position: 'absolute', bottom: 0, left: 0, right: 0, height: '70%' },
   back: { position: 'absolute', left: 18, width: 43, height: 43, borderRadius: 22,
     backgroundColor: 'rgba(18,13,10,0.54)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)',
     alignItems: 'center', justifyContent: 'center' },
@@ -98,5 +111,6 @@ const styles = createThemedStyles({
   orderGradient: { flex: 1, borderRadius: 25, overflow: 'hidden', flexDirection: 'row', alignItems: 'center',
     justifyContent: 'center', gap: 7, borderWidth: 1, borderColor: 'rgba(255,255,255,0.34)' },
   orderText: { color: COLORS.white, fontFamily: FONTS.bold, fontSize: 13 },
+  shine: { position: 'absolute', left: -54, top: -17, width: 54, height: 80 },
   sparkle: { position: 'absolute', width: 4, height: 4, borderRadius: 2, backgroundColor: '#fff' },
 });
